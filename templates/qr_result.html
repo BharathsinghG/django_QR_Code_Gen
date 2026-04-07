@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Result</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        /* 🌈 Animated Background */
+        body {
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(270deg, #ff9a9e, #a18cd1, #fad0c4);
+            background-size: 600% 600%;
+            animation: gradientBG 10s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* 🔷 Navbar */
+        .navbar {
+            backdrop-filter: blur(10px);
+            background: rgba(255,255,255,0.1);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        .navbar a {
+            color: #fff;
+            font-weight: bold;
+            font-size: 22px;
+            text-decoration: none;
+        }
+
+        /* 💎 Card */
+        .glass-card {
+            width: 500px;
+            margin: auto;
+            margin-top: 80px;
+            padding: 35px;
+            border-radius: 20px;
+            text-align: center;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            color: #fff;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px; /* 👈 spacing fix */
+        }
+
+        /* ✨ Animation */
+        .glass-card {
+            animation: fadeIn 1.2s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 🔳 QR Image */
+        .qr-img {
+            width: 220px;
+            padding: 12px;
+            background: #fff;
+            border-radius: 12px;
+            margin-top: 10px;
+            margin-bottom: 10px; /* 👈 FIXED spacing */
+            transition: 0.4s;
+        }
+
+        .qr-img:hover {
+            transform: scale(1.08);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        /* 🚀 Button */
+        .btn-download {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 30px;
+            background: linear-gradient(45deg, #36d1dc, #5b86e5);
+            color: #fff;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.4s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .btn-download:hover {
+            transform: scale(1.05);
+            background: linear-gradient(45deg, #5b86e5, #36d1dc);
+        }
+
+        /* 📝 Text */
+        .title {
+            font-weight: bold;
+        }
+
+        .thank-text {
+            opacity: 0.85;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand">
+        <div class="container">
+            <a href="#">QR Generator</a>
+        </div>
+    </nav>
+
+    <!-- Result Card -->
+    <div class="glass-card">
+
+        <h2 class="title">{{ res_name }}</h2>
+
+        <img src="{{ qr_url }}" alt="QR CODE" class="qr-img">
+
+        <!-- 👇 Button now properly separated -->
+        <a href="{{ qr_url }}" download="{{ file_name }}" class="btn-download">
+            ⬇ Download QR Code
+        </a>
+
+        <p class="thank-text">
+            Thank you for using our QR Code Generator 🙌
+        </p>
+
+    </div>
+
+</body>
+</html>
